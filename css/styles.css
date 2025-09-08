@@ -69,7 +69,7 @@ header {
 
 /* Franja superior responsive con ratio fijo del banner */
 .header-banner {
-  height: clamp(160px, calc(100vw / var(--hero-ratio)), 260px);
+  height: clamp(150px, calc(100vw / var(--hero-ratio)), 220px);
   background-image: url("../img/banner.gif");
   /* solo el banner */
   background-repeat: no-repeat;
@@ -77,7 +77,8 @@ header {
   background-size: cover;
   display: flex;
   align-items: center;
-  border-bottom: 4px solid #0b1220;
+  border-bottom: 1px solid #1f2937; /* línea más sutil para reducir sensación de hueco */
+  margin-bottom: 0; /* evita espacio extra con la navbar */
 }
 
 .header-banner .container {
@@ -239,6 +240,62 @@ section {
 }
 
 /* ===========================
+      Bootstrap overrides (navbar + cards)
+      =========================== */
+/* Navbar Bootstrap: usa la paleta del sitio y alto contraste */
+.navbar.bg-dark {
+  background-color: rgba(11, 18, 32, .92) !important; /* similar a --bg pero con transparencia */
+  border-bottom: 1px solid #1f2937;
+  backdrop-filter: blur(4px);
+  padding-top: .125rem;  /* reduce altura para quitar espacio grande */
+  padding-bottom: .125rem;
+}
+
+.navbar .navbar-brand {
+  color: #ffffff !important;
+}
+
+.navbar .nav-link {
+  color: #e5e7eb !important; /* texto claro */
+  font-weight: 600;
+}
+
+.navbar .nav-link {
+  border-radius: 999px;
+  padding: .375rem .75rem; /* espacio para que el borde no "toque" el texto */
+  line-height: 1.2;
+}
+
+/* En menú colapsado, que la pastilla no ocupe todo el ancho */
+.navbar .navbar-nav .nav-link { display: inline-flex; align-items: center; }
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus-visible {
+  color: var(--brand-2) !important; /* verde acento */
+  background: rgba(34, 197, 94, .10); /* más transparente */
+  text-decoration: none; /* sin subrayado en hover */
+}
+
+.navbar .nav-link.active,
+.navbar .nav-link[aria-current="page"] {
+  color: #e5e7eb !important; /* mantiene texto claro */
+  background: rgba(34, 197, 94, .18); /* más transparente y elegante */
+}
+
+/* Accesibilidad: anillo de enfoque visible en teclado */
+.navbar .nav-link:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, .35);
+}
+
+/* Cards Bootstrap en catálogo: texto y títulos claros sobre fondo oscuro */
+.card .card-title { color: #e5e7eb; font-weight: 700; }
+.card .card-text  { color: var(--muted); }
+
+/* Si alguna card viene con fondo claro por otros estilos, forzamos el tema oscuro */
+.card { background: #0b1220; border-color: #1f2937; color: #e5e7eb; }
+
+/* ===========================
       Ficha de producto
       =========================== */
 .product-detail {
@@ -309,7 +366,19 @@ section {
 
 .input:focus,
 .textarea:focus { outline: none; box-shadow: 0 0 0 3px rgba(56,189,248,.6); }
-.select:focus{ outline:2px solid var(--brand); outline-offset:2px; }
+.select:focus{
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(56,189,248,.35);
+}
+
+/* iOS Safari: suavizar anillo de enfoque y evitar borde intenso */
+@supports (-webkit-touch-callout: none) {
+  .select:focus {
+    box-shadow: 0 0 0 2px rgba(56,189,248,.22) !important;
+    border-color: rgba(56,189,248,.55) !important;
+  }
+}
 
 .textarea {
   min-height: 140px;
@@ -484,6 +553,12 @@ button:focus-visible {
   }
   /* Evita zoom en iOS */
   .input, .textarea, .select{ font-size:16px; }
+}
+
+/* iOS móviles: al abrir el select, dar espacio para que el menú se despliegue hacia abajo.
+   Se limita a entornos sin hover y con puntero "coarse" para no afectar desktop. */
+@media (hover: none) and (pointer: coarse) {
+  .form.dropdown-open { padding-bottom: 45vh; }
 }
 
 /* ===========================

@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Productos | Store Evolution VideoGames</title>
   <meta name="description" content="Catálogo de videojuegos: RPG, acción, aventura, mundo abierto y más. Compra online en Store Evolution VideoGames.">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Estilos propios -->
   <link rel="stylesheet" href="css/styles.css">
   <link rel="icon" href="img/favicon.png">
 </head>
@@ -16,17 +19,21 @@
   <header>
     <div class="header-banner"><div class="container"></div></div>
 
-    <div class="site-navbar">
+    <!-- Navbar Bootstrap 5 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Navegación principal">
       <div class="container">
-        <nav aria-label="Navegación principal" class="site-nav">
-          <ul>
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="productos.html" aria-current="page">Productos</a></li>
-            <li><a href="contacto.html">Contacto</a></li>
+        <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Alternar navegación">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="productos.html">Productos</a></li>
+            <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
           </ul>
-        </nav>
+        </div>
       </div>
-    </div>
+    </nav>
   </header>
 
   <main id="contenido" class="container">
@@ -36,106 +43,124 @@
     <section class="section" aria-labelledby="titulo-catalogo">
       <h2 id="titulo-catalogo">Catálogo</h2>
 
-      <div class="product-grid">
+      <!-- Grid Bootstrap + Cards Bootstrap para responsividad -->
+      <div class="row g-4">
+        <!-- KINGDOM COME -->
+        <div class="col-12 col-sm-6 col-md-4">
+          <div class="card h-100">
+            <img src="img/kingdom_come_deliverance_2.jpg" class="card-img-top" alt="Portada del juego Kingdom Come: Deliverance 2" loading="lazy" width="640" height="360">
+            <div class="card-body">
+              <h5 class="card-title">KINGDOM COME: DELIVERANCE 2</h5>
+              <p class="card-text">RPG de acción ambientado en la Bohemia del siglo XV.</p>
+              <a href="producto-kingdom.html#from-productos" class="stretched-link" aria-label="Ver detalle de Kingdom Come: Deliverance 2"></a>
+            </div>
+            <div class="card-footer"><data class="precio" value="29990" aria-label="Precio 29 mil 990 pesos chilenos">$29.990 CLP</data></div>
+          </div>
+        </div>
 
-        <article class="card">
-          <a href="producto-kingdom.html#from-productos" class="card-link">
-            <img src="img/kingdom_come_deliverance_2.jpg"
-                 alt="Portada del juego Kingdom Come: Deliverance 2"
-                 loading="lazy" width="640" height="360">
-            <h3>KINGDOM COME: DELIVERANCE 2</h3>
-            <p>RPG de acción ambientado en la Bohemia del siglo XV.</p>
-            <data class="precio" value="29990" aria-label="Precio 29 mil 990 pesos chilenos">$29.990 CLP</data>
-          </a>
-        </article>
+        <!-- DONKEY KONG -->
+        <div class="col-12 col-sm-6 col-md-4">
+          <div class="card h-100">
+            <img src="img/Donkey_kong_bananza.png" class="card-img-top" alt="Portada del juego Donkey Kong Bonanza" loading="lazy" width="640" height="360">
+            <div class="card-body">
+              <h5 class="card-title">DONKEY KONG BONANZA</h5>
+              <p class="card-text">Plataformas y aventuras en 3D con acción.</p>
+              <a href="producto-donkey.html#from-productos" class="stretched-link" aria-label="Ver detalle de Donkey Kong Bonanza"></a>
+            </div>
+            <div class="card-footer"><data class="precio" value="34990" aria-label="Precio 34 mil 990 pesos chilenos">$34.990 CLP</data></div>
+          </div>
+        </div>
 
-        <article class="card">
-          <a href="producto-donkey.html#from-productos" class="card-link">
-            <img src="img/Donkey_kong_bananza.png"
-                 alt="Portada del juego Donkey Kong Bonanza"
-                 loading="lazy" width="640" height="360">
-            <h3>DONKEY KONG BONANZA</h3>
-            <p>Plataformas y aventuras en 3D con acción.</p>
-            <data class="precio" value="34990" aria-label="Precio 34 mil 990 pesos chilenos">$34.990 CLP</data>
-          </a>
-        </article>
+        <!-- CLAIR OBSCUR -->
+        <div class="col-12 col-sm-6 col-md-4">
+          <div class="card h-100">
+            <img src="img/Clair_obscur.jpg" class="card-img-top" alt="Portada del juego Clair Obscur: Expedition 33" loading="lazy" width="640" height="360">
+            <div class="card-body">
+              <h5 class="card-title">CLAIR OBSCUR: EXPEDITION 33</h5>
+              <p class="card-text">RPG inspirado en la Belle Époque.</p>
+              <a href="producto-expedition33.html#from-productos" class="stretched-link" aria-label="Ver detalle de Clair Obscur: Expedition 33"></a>
+            </div>
+            <div class="card-footer"><data class="precio" value="24990" aria-label="Precio 24 mil 990 pesos chilenos">$24.990 CLP</data></div>
+          </div>
+        </div>
 
-        <article class="card">
-          <a href="producto-expedition33.html#from-productos" class="card-link">
-            <img src="img/Clair_obscur.jpg"
-                 alt="Portada del juego Clair Obscur: Expedition 33"
-                 loading="lazy" width="640" height="360">
-            <h3>CLAIR OBSCUR: EXPEDITION 33</h3>
-            <p>RPG inspirado en la Belle Époque.</p>
-            <data class="precio" value="24990" aria-label="Precio 24 mil 990 pesos chilenos">$24.990 CLP</data>
-          </a>
-        </article>
+        <!-- FF7R -->
+        <div class="col-12 col-sm-6 col-md-4">
+          <div class="card h-100">
+            <img src="img/Final_fantasy_VII_Rebirth.jpg" class="card-img-top" alt="Portada del juego Final Fantasy VII Rebirth" loading="lazy" width="640" height="360">
+            <div class="card-body">
+              <h5 class="card-title">FINAL FANTASY VII REBIRTH</h5>
+              <p class="card-text">Acción RPG para PlayStation 5 y PC.</p>
+              <a href="producto-ff7r.html#from-productos" class="stretched-link" aria-label="Ver detalle de Final Fantasy VII Rebirth"></a>
+            </div>
+            <div class="card-footer"><data class="precio" value="59990" aria-label="Precio 59 mil 990 pesos chilenos">$59.990 CLP</data></div>
+          </div>
+        </div>
 
-        <article class="card">
-          <a href="producto-ff7r.html#from-productos" class="card-link">
-            <img src="img/Final_fantasy_VII_Rebirth.jpg"
-                 alt="Portada del juego Final Fantasy VII Rebirth"
-                 loading="lazy" width="640" height="360">
-            <h3>FINAL FANTASY VII REBIRTH</h3>
-            <p>Acción RPG para PlayStation 5 y PC.</p>
-            <data class="precio" value="59990" aria-label="Precio 59 mil 990 pesos chilenos">$59.990 CLP</data>
-          </a>
-        </article>
+        <!-- ELDEN RING -->
+        <div class="col-12 col-sm-6 col-md-4">
+          <div class="card h-100">
+            <img src="img/Elden_Ring.webp" class="card-img-top" alt="Portada del juego Elden Ring" loading="lazy" width="640" height="360">
+            <div class="card-body">
+              <h5 class="card-title">ELDEN RING</h5>
+              <p class="card-text">Acción RPG de mundo abierto.</p>
+              <a href="producto-eldenring.html#from-productos" class="stretched-link" aria-label="Ver detalle de Elden Ring"></a>
+            </div>
+            <div class="card-footer"><data class="precio" value="49990" aria-label="Precio 49 mil 990 pesos chilenos">$49.990 CLP</data></div>
+          </div>
+        </div>
 
-        <article class="card">
-          <a href="producto-eldenring.html#from-productos" class="card-link">
-            <img src="img/Elden_Ring.webp"
-                 alt="Portada del juego Elden Ring"
-                 loading="lazy" width="640" height="360">
-            <h3>ELDEN RING</h3>
-            <p>Acción RPG de mundo abierto.</p>
-            <data class="precio" value="49990" aria-label="Precio 49 mil 990 pesos chilenos">$49.990 CLP</data>
-          </a>
-        </article>
+        <!-- SPIDER-MAN 2 -->
+        <div class="col-12 col-sm-6 col-md-4">
+          <div class="card h-100">
+            <img src="img/Marvels_Spider-Man_2.avif" class="card-img-top" alt="Portada del juego Marvel’s Spider-Man 2" loading="lazy" width="640" height="360">
+            <div class="card-body">
+              <h5 class="card-title">MARVEL’S SPIDER-MAN 2</h5>
+              <p class="card-text">Acción y aventura en Nueva York.</p>
+              <a href="producto-spiderman2.html#from-productos" class="stretched-link" aria-label="Ver detalle de Marvel’s Spider-Man 2"></a>
+            </div>
+            <div class="card-footer"><data class="precio" value="59990" aria-label="Precio 59 mil 990 pesos chilenos">$59.990 CLP</data></div>
+          </div>
+        </div>
 
-        <article class="card">
-          <a href="producto-spiderman2.html#from-productos" class="card-link">
-            <img src="img/Marvels_Spider-Man_2.avif"
-                 alt="Portada del juego Marvel’s Spider-Man 2"
-                 loading="lazy" width="640" height="360">
-            <h3>MARVEL’S SPIDER-MAN 2</h3>
-            <p>Acción y aventura en Nueva York.</p>
-            <data class="precio" value="59990" aria-label="Precio 59 mil 990 pesos chilenos">$59.990 CLP</data>
-          </a>
-        </article>
+        <!-- MARIO KART 8 -->
+        <div class="col-12 col-sm-6 col-md-4">
+          <div class="card h-100">
+            <img src="img/Mario_Kart_8_Deluxe.avif" class="card-img-top" alt="Portada del juego Mario Kart 8 Deluxe" loading="lazy" width="640" height="360">
+            <div class="card-body">
+              <h5 class="card-title">MARIO KART 8 DELUXE</h5>
+              <p class="card-text">Carreras multijugador llenas de ítems.</p>
+              <a href="producto-mariokart8.html#from-productos" class="stretched-link" aria-label="Ver detalle de Mario Kart 8 Deluxe"></a>
+            </div>
+            <div class="card-footer"><data class="precio" value="44990" aria-label="Precio 44 mil 990 pesos chilenos">$44.990 CLP</data></div>
+          </div>
+        </div>
 
-        <article class="card">
-          <a href="producto-mariokart8.html#from-productos" class="card-link">
-            <img src="img/Mario_Kart_8_Deluxe.avif"
-                 alt="Portada del juego Mario Kart 8 Deluxe"
-                 loading="lazy" width="640" height="360">
-            <h3>MARIO KART 8 DELUXE</h3>
-            <p>Carreras multijugador llenas de ítems.</p>
-            <data class="precio" value="44990" aria-label="Precio 44 mil 990 pesos chilenos">$44.990 CLP</data>
-          </a>
-        </article>
+        <!-- THE WITCHER 3 -->
+        <div class="col-12 col-sm-6 col-md-4">
+          <div class="card h-100">
+            <img src="img/The_Witcher_3_Wild_Hunt.avif" class="card-img-top" alt="Portada del juego The Witcher 3: Wild Hunt" loading="lazy" width="640" height="360">
+            <div class="card-body">
+              <h5 class="card-title">THE WITCHER 3: WILD HUNT</h5>
+              <p class="card-text">RPG de mundo abierto con gran narrativa.</p>
+              <a href="producto-witcher3.html#from-productos" class="stretched-link" aria-label="Ver detalle de The Witcher 3: Wild Hunt"></a>
+            </div>
+            <div class="card-footer"><data class="precio" value="39990" aria-label="Precio 39 mil 990 pesos chilenos">$39.990 CLP</data></div>
+          </div>
+        </div>
 
-        <article class="card">
-          <a href="producto-witcher3.html#from-productos" class="card-link">
-            <img src="img/The_Witcher_3_Wild_Hunt.avif"
-                 alt="Portada del juego The Witcher 3: Wild Hunt"
-                 loading="lazy" width="640" height="360">
-            <h3>THE WITCHER 3: WILD HUNT</h3>
-            <p>RPG de mundo abierto con gran narrativa.</p>
-            <data class="precio" value="39990" aria-label="Precio 39 mil 990 pesos chilenos">$39.990 CLP</data>
-          </a>
-        </article>
-
-        <article class="card">
-          <a href="producto-minecraft.html#from-productos" class="card-link">
-            <img src="img/Minecraft.avif"
-                 alt="Portada del juego Minecraft"
-                 loading="lazy" width="640" height="360">
-            <h3>MINECRAFT</h3>
-            <p>Construcción y supervivencia sandbox.</p>
-            <data class="precio" value="26990" aria-label="Precio 26 mil 990 pesos chilenos">$26.990 CLP</data>
-          </a>
-        </article>
+        <!-- MINECRAFT -->
+        <div class="col-12 col-sm-6 col-md-4">
+          <div class="card h-100">
+            <img src="img/Minecraft.avif" class="card-img-top" alt="Portada del juego Minecraft" loading="lazy" width="640" height="360">
+            <div class="card-body">
+              <h5 class="card-title">MINECRAFT</h5>
+              <p class="card-text">Construcción y supervivencia sandbox.</p>
+              <a href="producto-minecraft.html#from-productos" class="stretched-link" aria-label="Ver detalle de Minecraft"></a>
+            </div>
+            <div class="card-footer"><data class="precio" value="26990" aria-label="Precio 26 mil 990 pesos chilenos">$26.990 CLP</data></div>
+          </div>
+        </div>
 
       </div>
     </section>
@@ -147,5 +172,7 @@
     </div>
   </footer>
 
+  <!-- Bootstrap JS (bundle con Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
